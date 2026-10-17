@@ -1,0 +1,24 @@
+Catalogue data,Katalogdaten
+Product Type attribute,Attribut Product Type
+"A global, optional dropdown (Flat, Corner, Sample, Grout, Glue, Protection, Toolkit) in every attribute set.","Eine globale, optionale Auswahlliste (Flat, Corner, Sample, Grout, Glue, Protection, Toolkit) in jedem Attributset."
+Existing products filled in,Bestehende Produkte ergänzt
+"Products without a value receive Flat once, at installation; existing values are kept.",Produkte ohne Wert erhalten einmalig bei der Installation Flat; vorhandene Werte bleiben erhalten.
+Review the attribute,Attribut prüfen
+Open the attribute to adjust its options or storefront visibility.,"Öffnen Sie das Attribut, um seine Optionen oder seine Sichtbarkeit im Shop anzupassen."
+Open product attributes,Produktattribute öffnen
+What it adds,Was es hinzufügt
+"On `setup:upgrade` the module creates the product attribute `product_type` (label **Product Type**): a global dropdown with the options Flat, Corner, Sample, Grout, Glue, Protection and Toolkit. It is optional, so imports and API calls that create products without it keep working.","Bei `setup:upgrade` legt das Modul das Produktattribut `product_type` an (Bezeichnung **Product Type**): eine globale Auswahlliste mit den Optionen Flat, Corner, Sample, Grout, Glue, Protection und Toolkit. Es ist optional, Importe und API-Aufrufe, die Produkte ohne es anlegen, funktionieren also weiter."
+"It is added to every product attribute set, in the **General** group (or the set's default group when there is none).","Es wird jedem Produkt-Attributset hinzugefügt, in der Gruppe **General** (oder in der Standardgruppe des Sets, wenn es keine gibt)."
+"Every existing product without a value receives **Flat**, the default; values already set are left as they are.","Jedes bestehende Produkt ohne Wert erhält **Flat**, den Standardwert; bereits gesetzte Werte bleiben unverändert."
+"Edit it like any attribute under **Stores > Attributes > Product**: rename options, add new ones, or show it on the storefront.","Bearbeiten Sie es wie jedes Attribut unter **Stores > Attributes > Product**: Optionen umbenennen, neue hinzufügen oder es im Shop anzeigen."
+The setup runs once. Products created later get Flat preselected in the admin form; set the value in imports explicitly when it matters.,"Die Einrichtung läuft nur einmal. Später angelegte Produkte haben Flat im Admin-Formular vorausgewählt; setzen Sie den Wert in Importen ausdrücklich, wenn es darauf ankommt."
+A store that already has the attribute,"Ein Shop, der das Attribut bereits hat"
+"If `product_type` already exists, it is reused: only the missing options are added (compared without regard to case), and products that already carry a value keep it.","Existiert `product_type` bereits, wird es wiederverwendet: Nur fehlende Optionen werden hinzugefügt (ohne Beachtung der Groß- und Kleinschreibung verglichen), und Produkte mit einem Wert behalten ihn."
+Removing the module,Entfernen des Moduls
+Uninstalling a Composer install with `bin/magento module:uninstall` reverts the setup and deletes the attribute together with every product value it holds. Disabling the module keeps both.,Das Deinstallieren einer Composer-Installation mit `bin/magento module:uninstall` macht die Einrichtung rückgängig und löscht das Attribut samt allen Produktwerten. Das Deaktivieren des Moduls behält beides.
+SMCstylus Product Type Attribute - About,SMCstylus Product Type Attribute - Über
+SMCstylus Product Type Attribute - Help,SMCstylus Product Type Attribute - Hilfe
+Product Type Attribute,Product Type Attribute
+Help,Hilfe
+About,Über
+About Page,Seite Über

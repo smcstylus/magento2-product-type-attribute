@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * ============================================================
+ *  SMCstylus_ProductTypeAttribute – Admin Menu
+ * ============================================================
+ *
+ * Menu, under SMCstylus Tools:
+ *  • Product Type Attribute (non-clickable section)
+ *      ├ Help
+ *      └ About
+ *
+ * @package   SMCstylus_ProductTypeAttribute
+ * @category  Configuration
+ * @version   1.1.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="SMCstylus_ProductTypeAttribute::section"
+             title="Product Type Attribute"
+             module="SMCstylus_ProductTypeAttribute"
+             parent="SMCstylus_MainCore::root"
+             sortOrder="190"
+             resource="Magento_Backend::admin"/>
+        <add id="SMCstylus_ProductTypeAttribute::help"
+             title="Help"
+             module="SMCstylus_ProductTypeAttribute"
+             parent="SMCstylus_ProductTypeAttribute::section"
+             action="smcproducttypeattribute/help/index"
+             sortOrder="20"
+             resource="SMCstylus_ProductTypeAttribute::help"/>
+        <add id="SMCstylus_ProductTypeAttribute::about"
+             title="About"
+             module="SMCstylus_ProductTypeAttribute"
+             parent="SMCstylus_ProductTypeAttribute::section"
+             action="smcproducttypeattribute/about/index"
+             sortOrder="30"
+             resource="SMCstylus_ProductTypeAttribute::about"/>
+    </menu>
+</config>

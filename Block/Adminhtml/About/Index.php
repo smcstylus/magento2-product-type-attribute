@@ -1,0 +1,55 @@
+<?php
+/**
+ * Copyright © 2026 SMCstylus. See LICENSE for license details.
+ *
+ * @package SMCstylus_ProductTypeAttribute
+ * @version 1.1.0
+ * @license MIT
+ */
+
+declare(strict_types=1);
+
+namespace SMCstylus\ProductTypeAttribute\Block\Adminhtml\About;
+
+use SMCstylus\MainCore\Block\Adminhtml\AbstractAbout;
+
+class Index extends AbstractAbout
+{
+    public function getModuleSystemName(): string
+    {
+        return 'SMCstylus_ProductTypeAttribute';
+    }
+
+    public function getIconClass(): string
+    {
+        return 'ri-price-tag-3-line';
+    }
+
+    public function getHelpUrl(): ?string
+    {
+        return $this->getUrl('smcproducttypeattribute/help/index');
+    }
+
+    public function getCapabilityGroups(): array
+    {
+        return [[
+            'label' => (string)__('Catalogue data'),
+            'items' => [
+                ['icon' => 'ri-price-tag-3-line', 'title' => (string)__('Product Type attribute'), 'text' => (string)__('A global, optional dropdown (Flat, Corner, Sample, Grout, Glue, Protection, Toolkit) in every attribute set.')],
+                ['icon' => 'ri-checkbox-multiple-line', 'title' => (string)__('Existing products filled in'), 'text' => (string)__('Products without a value receive Flat once, at installation; existing values are kept.')],
+            ],
+        ]];
+    }
+
+    public function getSetupSteps(): array
+    {
+        return [
+            [
+                'title' => (string)__('Review the attribute'),
+                'text' => (string)__('Open the attribute to adjust its options or storefront visibility.'),
+                'url' => $this->getUrl('catalog/product_attribute/index'),
+                'link' => (string)__('Open product attributes'),
+            ],
+        ];
+    }
+}

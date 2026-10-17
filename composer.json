@@ -1,0 +1,54 @@
+{
+  "name": "smcstylus/module-product-type-attribute",
+  "description": "SMCstylus Product Type Attribute (Magento 2) – Adds the 'product_type' product attribute (Flat, Corner, Sample, Grout, Glue, Protection, Toolkit), assigns it to every attribute set and gives existing products the default type.",
+  "type": "magento2-module",
+  "version": "1.1.0",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-json": "*",
+    "magento/framework": "*",
+    "magento/module-backend": "*",
+    "magento/module-catalog": "*",
+    "magento/module-eav": "*",
+    "smcstylus/module-main-core": ">=1.7.0"
+  },
+  "autoload": {
+    "files": ["registration.php"],
+    "psr-4": { "SMCstylus\\ProductTypeAttribute\\": "" }
+  },
+  "authors": [
+    {
+      "name": "Mihai Calin Simion",
+      "email": "simion.mihai.calin@gmail.com",
+      "homepage": "https://www.smcstylus.com/",
+      "role": "Lead Developer"
+    },
+    {
+      "name": "SMCstylus Dev Team",
+      "homepage": "https://www.smcstylus.com/",
+      "role": "Maintainer"
+    }
+  ],
+  "support": {
+    "issues": "https://www.smcstylus.com/support",
+    "source": "https://github.com/smcstylus/magento2-product-type-attribute"
+  },
+  "homepage": "https://www.smcstylus.com/",
+  "minimum-stability": "stable",
+  "prefer-stable": true,
+  "extra": {
+    "map": [["*", "SMCstylus/ProductTypeAttribute"]],
+    "smcstylus": {
+      "release_date": "2026-10-18",
+      "urls": {
+        "repository": "https://github.com/smcstylus/magento2-product-type-attribute",
+        "docs": "https://smcstylus.com/docs/magento/modules/product-type-attribute",
+        "changelog": "https://smcstylus.com/changelog/magento/modules/product-type-attribute"
+      },
+      "magento": { "min": "2.4.5", "maxTested": "2.4.6-p15" },
+      "php": { "min": "8.1", "maxTested": "8.3" },
+      "keywords": ["magento2", "smcstylus", "eav attribute", "product type"]
+    }
+  }
+}

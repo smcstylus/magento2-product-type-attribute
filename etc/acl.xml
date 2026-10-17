@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * ============================================================
+ *  SMCstylus_ProductTypeAttribute – ACL
+ * ============================================================
+ *
+ * Resources, nested under SMCstylus_MainCore::root:
+ *  • SMCstylus_ProductTypeAttribute::root  (module group)
+ *  • SMCstylus_ProductTypeAttribute::help  (Help page)
+ *  • SMCstylus_ProductTypeAttribute::about (About page)
+ *
+ * @package   SMCstylus_ProductTypeAttribute
+ * @category  Configuration
+ * @version   1.1.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="SMCstylus_MainCore::root">
+                    <resource id="SMCstylus_ProductTypeAttribute::root" title="Product Type Attribute" sortOrder="190">
+                        <resource id="SMCstylus_ProductTypeAttribute::help" title="Help" sortOrder="20"/>
+                        <resource id="SMCstylus_ProductTypeAttribute::about" title="About Page" sortOrder="30"/>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

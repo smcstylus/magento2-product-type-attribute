@@ -1,0 +1,24 @@
+Catalogue data,Date de catalog
+Product Type attribute,Atributul Product Type
+"A global, optional dropdown (Flat, Corner, Sample, Grout, Glue, Protection, Toolkit) in every attribute set.","O listă derulantă globală și opțională (Flat, Corner, Sample, Grout, Glue, Protection, Toolkit) în fiecare set de atribute."
+Existing products filled in,Produsele existente completate
+"Products without a value receive Flat once, at installation; existing values are kept.","Produsele fără valoare primesc Flat o singură dată, la instalare; valorile existente se păstrează."
+Review the attribute,Verifică atributul
+Open the attribute to adjust its options or storefront visibility.,Deschide atributul ca să-i ajustezi opțiunile sau vizibilitatea în magazin.
+Open product attributes,Deschide atributele de produs
+What it adds,Ce adaugă
+"On `setup:upgrade` the module creates the product attribute `product_type` (label **Product Type**): a global dropdown with the options Flat, Corner, Sample, Grout, Glue, Protection and Toolkit. It is optional, so imports and API calls that create products without it keep working.","La `setup:upgrade` modulul creează atributul de produs `product_type` (eticheta **Product Type**): o listă derulantă globală cu opțiunile Flat, Corner, Sample, Grout, Glue, Protection și Toolkit. E opțional, deci importurile și apelurile API care creează produse fără el funcționează în continuare."
+"It is added to every product attribute set, in the **General** group (or the set's default group when there is none).","Se adaugă în fiecare set de atribute de produs, în grupul **General** (sau în grupul implicit al setului, dacă nu există)."
+"Every existing product without a value receives **Flat**, the default; values already set are left as they are.","Fiecare produs existent fără valoare primește **Flat**, valoarea implicită; valorile deja setate rămân cum sunt."
+"Edit it like any attribute under **Stores > Attributes > Product**: rename options, add new ones, or show it on the storefront.","Îl editezi ca pe orice atribut în **Stores > Attributes > Product**: redenumești opțiuni, adaugi altele noi sau îl afișezi în magazin."
+The setup runs once. Products created later get Flat preselected in the admin form; set the value in imports explicitly when it matters.,Configurarea rulează o singură dată. Produsele create ulterior au Flat preselectat în formularul din admin; în importuri setează explicit valoarea când contează.
+A store that already has the attribute,Un magazin care are deja atributul
+"If `product_type` already exists, it is reused: only the missing options are added (compared without regard to case), and products that already carry a value keep it.","Dacă `product_type` există deja, e refolosit: se adaugă doar opțiunile lipsă (comparate fără a ține cont de majuscule), iar produsele care au deja o valoare o păstrează."
+Removing the module,Eliminarea modulului
+Uninstalling a Composer install with `bin/magento module:uninstall` reverts the setup and deletes the attribute together with every product value it holds. Disabling the module keeps both.,Dezinstalarea unei instalări Composer cu `bin/magento module:uninstall` anulează configurarea și șterge atributul împreună cu toate valorile lui din produse. Dezactivarea modulului le păstrează pe amândouă.
+SMCstylus Product Type Attribute - About,SMCstylus Product Type Attribute - Despre
+SMCstylus Product Type Attribute - Help,SMCstylus Product Type Attribute - Ajutor
+Product Type Attribute,Product Type Attribute
+Help,Ajutor
+About,Despre
+About Page,Pagina Despre
