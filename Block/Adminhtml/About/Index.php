@@ -35,7 +35,7 @@ class Index extends AbstractAbout
         return [[
             'label' => (string)__('Catalogue data'),
             'items' => [
-                ['icon' => 'ri-price-tag-3-line', 'title' => (string)__('Product Type attribute'), 'text' => (string)__('A global, optional dropdown (Flat, Corner, Sample, Grout, Glue, Protection, Toolkit) in every attribute set.')],
+                ['icon' => 'ri-price-tag-3-line', 'title' => (string)__('Product Type attribute'), 'text' => (string)__('A global, optional dropdown in every attribute set; its code, options and default are set in the setup patch.')],
                 ['icon' => 'ri-checkbox-multiple-line', 'title' => (string)__('Existing products filled in'), 'text' => (string)__('Products without a value receive Flat once, at installation; existing values are kept.')],
             ],
         ]];

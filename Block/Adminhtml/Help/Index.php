@@ -47,6 +47,31 @@ class Index extends AbstractHelp
                 ],
             ],
             [
+                'id' => 'why',
+                'title' => (string)__('Why the code product_type'),
+                'blocks' => [
+                    ['type' => 'p', 'text' => (string)__('`product_type` is also the name of a column that Magento\'s own product import reads as the product type (simple, configurable and so on). An attribute with this code therefore cannot be updated through **System > Data Transfer > Import**.')],
+                    ['type' => 'p', 'text' => (string)__('The module creates one on purpose: it is the test case for **SMCstylus Native CSV Update Fix**, which updates such attributes through a CSV column alias.')],
+                ],
+            ],
+            [
+                'id' => 'customise',
+                'title' => (string)__('Changing the code, options or default'),
+                'blocks' => [
+                    ['type' => 'p', 'text' => (string)__('The options are an example. The attribute code, its options and the default option are constants at the top of `Setup/Patch/Data/AddProductTypeAttribute.php`; as shipped they read:')],
+                    ['type' => 'code', 'text' => "public const ATTRIBUTE_CODE = 'product_type';\npublic const DEFAULT_OPTION = 'Flat';\npublic const OPTIONS = ['Flat', 'Corner', 'Sample', 'Grout', 'Glue', 'Protection', 'Toolkit'];"],
+                    ['type' => 'p', 'text' => (string)__('To create other options, before installing the module:')],
+                    ['type' => 'ol', 'items' => [
+                        (string)__('In `OPTIONS`, list your option labels, in the order they should appear.'),
+                        (string)__('In `DEFAULT_OPTION`, put the label, from that list, that existing products receive.'),
+                        (string)__('Change `ATTRIBUTE_CODE` only if you want another code: lowercase letters, digits and underscores. Keep `product_type` while the attribute is the test case for SMCstylus Native CSV Update Fix.'),
+                        (string)__('Run `bin/magento setup:upgrade`.'),
+                    ]],
+                    ['type' => 'warn', 'text' => (string)__('Change them before the first `setup:upgrade`. The setup runs only once, so a change made afterwards is not applied to an installation that already ran it.')],
+                    ['type' => 'p', 'text' => (string)__('Once installed, change the options in the admin instead: **Stores > Attributes > Product**, open the attribute, then **Manage Options** to add, rename, reorder or delete them and to mark the default.')],
+                ],
+            ],
+            [
                 'id' => 'existing',
                 'title' => (string)__('A store that already has the attribute'),
                 'blocks' => [

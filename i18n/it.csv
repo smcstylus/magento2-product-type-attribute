@@ -1,24 +1,36 @@
-Catalogue data,Dati del catalogo
-Product Type attribute,Attributo Product Type
-"A global, optional dropdown (Flat, Corner, Sample, Grout, Glue, Protection, Toolkit) in every attribute set.","Un menu a tendina globale e facoltativo (Flat, Corner, Sample, Grout, Glue, Protection, Toolkit) in ogni set di attributi."
-Existing products filled in,Prodotti esistenti completati
-"Products without a value receive Flat once, at installation; existing values are kept.","I prodotti senza valore ricevono Flat una sola volta, all'installazione; i valori esistenti vengono mantenuti."
-Review the attribute,Verifica l'attributo
-Open the attribute to adjust its options or storefront visibility.,Apri l'attributo per regolarne le opzioni o la visibilità nel negozio.
-Open product attributes,Apri gli attributi prodotto
+SMCstylus Product Type Attribute - Help,SMCstylus Product Type Attribute - Guida
+SMCstylus Product Type Attribute - About,SMCstylus Product Type Attribute - Informazioni
+Product Type Attribute,Product Type Attribute
+Help,Guida
+About Page,Pagina Informazioni
+About,Informazioni
 What it adds,Cosa aggiunge
 "On `setup:upgrade` the module creates the product attribute `product_type` (label **Product Type**): a global dropdown with the options Flat, Corner, Sample, Grout, Glue, Protection and Toolkit. It is optional, so imports and API calls that create products without it keep working.","Con `setup:upgrade` il modulo crea l'attributo prodotto `product_type` (etichetta **Product Type**): un menu a tendina globale con le opzioni Flat, Corner, Sample, Grout, Glue, Protection e Toolkit. È facoltativo, quindi le importazioni e le chiamate API che creano prodotti senza di esso continuano a funzionare."
 "It is added to every product attribute set, in the **General** group (or the set's default group when there is none).","Viene aggiunto a ogni set di attributi prodotto, nel gruppo **General** (o nel gruppo predefinito del set, se non esiste)."
 "Every existing product without a value receives **Flat**, the default; values already set are left as they are.","Ogni prodotto esistente senza valore riceve **Flat**, il valore predefinito; i valori già impostati restano invariati."
 "Edit it like any attribute under **Stores > Attributes > Product**: rename options, add new ones, or show it on the storefront.","Modificalo come qualsiasi attributo in **Stores > Attributes > Product**: rinomina le opzioni, aggiungine di nuove o mostralo nel negozio."
 The setup runs once. Products created later get Flat preselected in the admin form; set the value in imports explicitly when it matters.,La configurazione viene eseguita una sola volta. I prodotti creati in seguito hanno Flat preselezionato nel modulo admin; nelle importazioni imposta il valore esplicitamente quando conta.
+Why the code product_type,Perché il codice product_type
+"`product_type` is also the name of a column that Magento's own product import reads as the product type (simple, configurable and so on). An attribute with this code therefore cannot be updated through **System > Data Transfer > Import**.","`product_type` è anche il nome di una colonna che l'importazione prodotti di Magento legge come tipo di prodotto (simple, configurable e così via). Un attributo con questo codice non può quindi essere aggiornato tramite **System > Data Transfer > Import**."
+"The module creates one on purpose: it is the test case for **SMCstylus Native CSV Update Fix**, which updates such attributes through a CSV column alias.","Il modulo ne crea uno di proposito: è il caso di test di **SMCstylus Native CSV Update Fix**, che aggiorna questi attributi tramite un alias di colonna CSV."
+"Changing the code, options or default","Modificare codice, opzioni o valore predefinito"
+"The options are an example. The attribute code, its options and the default option are constants at the top of `Setup/Patch/Data/AddProductTypeAttribute.php`; as shipped they read:","Le opzioni sono un esempio. Il codice dell'attributo, le sue opzioni e l'opzione predefinita sono costanti all'inizio di `Setup/Patch/Data/AddProductTypeAttribute.php`; così come fornite, sono:"
+"To create other options, before installing the module:","Per altre opzioni, prima di installare il modulo:"
+"In `OPTIONS`, list your option labels, in the order they should appear.","In `OPTIONS`, elenca le etichette delle tue opzioni, nell'ordine in cui devono apparire."
+"In `DEFAULT_OPTION`, put the label, from that list, that existing products receive.","In `DEFAULT_OPTION`, metti l'etichetta, presa da quell'elenco, che ricevono i prodotti esistenti."
+"Change `ATTRIBUTE_CODE` only if you want another code: lowercase letters, digits and underscores. Keep `product_type` while the attribute is the test case for SMCstylus Native CSV Update Fix.","Modifica `ATTRIBUTE_CODE` solo se vuoi un altro codice: lettere minuscole, cifre e trattini bassi. Mantieni `product_type` finché l'attributo è il caso di test di SMCstylus Native CSV Update Fix."
+Run `bin/magento setup:upgrade`.,Esegui `bin/magento setup:upgrade`.
+"Change them before the first `setup:upgrade`. The setup runs only once, so a change made afterwards is not applied to an installation that already ran it.","Modificale prima del primo `setup:upgrade`. La configurazione viene eseguita una sola volta, quindi una modifica fatta in seguito non viene applicata a un'installazione che l'ha già eseguita."
+"Once installed, change the options in the admin instead: **Stores > Attributes > Product**, open the attribute, then **Manage Options** to add, rename, reorder or delete them and to mark the default.","Una volta installato, modifica le opzioni nell'admin: **Stores > Attributes > Product**, apri l'attributo, poi **Manage Options** per aggiungerle, rinominarle, riordinarle o eliminarle e per indicare quella predefinita."
 A store that already has the attribute,Un negozio che ha già l'attributo
 "If `product_type` already exists, it is reused: only the missing options are added (compared without regard to case), and products that already carry a value keep it.","Se `product_type` esiste già, viene riutilizzato: vengono aggiunte solo le opzioni mancanti (confrontate senza distinguere maiuscole e minuscole) e i prodotti che hanno già un valore lo mantengono."
 Removing the module,Rimozione del modulo
 Uninstalling a Composer install with `bin/magento module:uninstall` reverts the setup and deletes the attribute together with every product value it holds. Disabling the module keeps both.,Disinstallare un'installazione Composer con `bin/magento module:uninstall` annulla la configurazione ed elimina l'attributo insieme a tutti i valori dei prodotti. Disattivare il modulo li mantiene entrambi.
-SMCstylus Product Type Attribute - About,SMCstylus Product Type Attribute - Informazioni
-SMCstylus Product Type Attribute - Help,SMCstylus Product Type Attribute - Guida
-Product Type Attribute,Product Type Attribute
-Help,Guida
-About,Informazioni
-About Page,Pagina Informazioni
+Catalogue data,Dati del catalogo
+Product Type attribute,Attributo Product Type
+"A global, optional dropdown in every attribute set; its code, options and default are set in the setup patch.","Un menu a tendina globale e facoltativo in ogni set di attributi; codice, opzioni e valore predefinito sono definiti nella patch di installazione."
+Existing products filled in,Prodotti esistenti completati
+"Products without a value receive Flat once, at installation; existing values are kept.","I prodotti senza valore ricevono Flat una sola volta, all'installazione; i valori esistenti vengono mantenuti."
+Review the attribute,Verifica l'attributo
+Open the attribute to adjust its options or storefront visibility.,Apri l'attributo per regolarne le opzioni o la visibilità nel negozio.
+Open product attributes,Apri gli attributi prodotto
