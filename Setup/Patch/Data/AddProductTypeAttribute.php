@@ -39,6 +39,7 @@ use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
 use Magento\Framework\Setup\Patch\PatchRevertableInterface;
 use Psr\Log\LoggerInterface;
+use SMCstylus\MainCore\Logger\LoggerManager;
 
 class AddProductTypeAttribute implements DataPatchInterface, PatchRevertableInterface
 {
@@ -59,14 +60,15 @@ class AddProductTypeAttribute implements DataPatchInterface, PatchRevertableInte
         AttributeRepositoryInterface $attributeRepository,
         AttributeSetCollectionFactory $setCollectionFactory,
         MetadataPool $metadataPool,
-        LoggerInterface $logger
+        LoggerManager $loggerManager
     ) {
         $this->moduleDataSetup = $moduleDataSetup;
         $this->eavSetupFactory = $eavSetupFactory;
         $this->attributeRepository = $attributeRepository;
         $this->setCollectionFactory = $setCollectionFactory;
         $this->metadataPool = $metadataPool;
-        $this->logger = $logger;
+        // var/log/smcstylus_producttypeattribute.log
+        $this->logger = $loggerManager->getForModule('SMCstylus_ProductTypeAttribute');
     }
 
     public function apply()
@@ -143,7 +145,7 @@ class AddProductTypeAttribute implements DataPatchInterface, PatchRevertableInte
             }
         }
 
-        $this->logger->warning('SMCstylus_ProductTypeAttribute: option "' . self::DEFAULT_OPTION . '" not found; no default applied.');
+        $this->logger->warning('Option "' . self::DEFAULT_OPTION . '" not found; no default applied.');
 
         return null;
     }
@@ -163,7 +165,7 @@ class AddProductTypeAttribute implements DataPatchInterface, PatchRevertableInte
                     ?: $eav->getDefaultAttributeGroupId(Product::ENTITY, $setId);
                 $eav->addAttributeToSet(Product::ENTITY, $setId, $groupId, self::ATTRIBUTE_CODE, 50);
             } catch (\Throwable $e) {
-                $this->logger->warning('SMCstylus_ProductTypeAttribute: not added to attribute set', [
+                $this->logger->warning('Not added to attribute set', [
                     'attribute_set_id' => $setId,
                     'error' => $e->getMessage(),
                 ]);
