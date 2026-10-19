@@ -1,21 +1,17 @@
 <?xml version="1.0"?>
 <!--
 /**
- * ============================================================
- *  SMCstylus_ProductTypeAttribute – ACL
- * ============================================================
+ * SMCstylus_ProductTypeAttribute – ACL.
  *
  * Resources, nested under SMCstylus_MainCore::root:
  *  • SMCstylus_ProductTypeAttribute::root  (module group)
  *  • SMCstylus_ProductTypeAttribute::help  (Help page)
  *  • SMCstylus_ProductTypeAttribute::about (About page)
  *
- * @package   SMCstylus_ProductTypeAttribute
- * @category  Configuration
- * @version   1.1.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-type-attribute
  */
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

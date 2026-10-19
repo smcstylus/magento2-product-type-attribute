@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_ProductTypeAttribute – AddProductTypeAttribute Patch
- * ============================================================
+ * SMCstylus_ProductTypeAttribute – AddProductTypeAttribute Patch.
  *
  * Creates the `product_type` product attribute (a select with the
  * merchandising types Flat, Corner, Sample, Grout, Glue, Protection,
@@ -17,13 +13,13 @@ declare(strict_types=1);
  * Safe to run on a store that already has the attribute: missing
  * options are added, existing values are left as they are.
  *
- * @package   SMCstylus_ProductTypeAttribute
- * @category  Setup
- * @version   1.1.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-type-attribute
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\ProductTypeAttribute\Setup\Patch\Data;
 

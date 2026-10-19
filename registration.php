@@ -1,17 +1,13 @@
 <?php
 /**
- * ============================================================
- *  SMCstylus_ProductTypeAttribute – Module Registration
- * ============================================================
+ * SMCstylus_ProductTypeAttribute – Module Registration.
  *
  * Registers the module within Magento's component registrar.
  *
- * @package   SMCstylus_ProductTypeAttribute
- * @category  Registration
- * @version   1.1.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-type-attribute
  */
 
 use Magento\Framework\Component\ComponentRegistrar;

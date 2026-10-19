@@ -2,7 +2,7 @@
   "name": "smcstylus/module-product-type-attribute",
   "description": "SMCstylus Product Type Attribute (Magento 2) – Adds a global, optional dropdown attribute to every product attribute set and gives existing products its default option. Its code, product_type, is a column name Magento's own product import reserves, so the native import cannot update it: it is the test case for SMCstylus Native CSV Update Fix. The code, the options and the default are constants in Setup/Patch/Data/AddProductTypeAttribute.php, to change before the first setup:upgrade.",
   "type": "magento2-module",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "license": "MIT",
   "require": {
     "php": ">=8.1",
@@ -14,14 +14,18 @@
     "smcstylus/module-main-core": ">=1.7.0"
   },
   "autoload": {
-    "files": ["registration.php"],
-    "psr-4": { "SMCstylus\\ProductTypeAttribute\\": "" }
+    "files": [
+      "registration.php"
+    ],
+    "psr-4": {
+      "SMCstylus\\ProductTypeAttribute\\": ""
+    }
   },
   "authors": [
     {
       "name": "Mihai Calin Simion",
       "email": "simion.mihai.calin@gmail.com",
-      "homepage": "https://www.smcstylus.com/",
+      "homepage": "https://smcstylus.com",
       "role": "Lead Developer"
     },
     {
@@ -31,24 +35,40 @@
     }
   ],
   "support": {
-    "issues": "https://www.smcstylus.com/support",
+    "issues": "https://github.com/smcstylus/magento2-product-type-attribute/issues",
     "source": "https://github.com/smcstylus/magento2-product-type-attribute"
   },
-  "homepage": "https://www.smcstylus.com/",
+  "homepage": "https://github.com/smcstylus/magento2-product-type-attribute",
   "minimum-stability": "stable",
   "prefer-stable": true,
   "extra": {
-    "map": [["*", "SMCstylus/ProductTypeAttribute"]],
+    "map": [
+      [
+        "*",
+        "SMCstylus/ProductTypeAttribute"
+      ]
+    ],
     "smcstylus": {
       "release_date": "2026-10-18",
       "urls": {
         "repository": "https://github.com/smcstylus/magento2-product-type-attribute",
         "docs": "https://smcstylus.com/docs/magento/modules/product-type-attribute",
-        "changelog": "https://smcstylus.com/changelog/magento/modules/product-type-attribute"
+        "changelog": "https://github.com/smcstylus/magento2-product-type-attribute/blob/main/CHANGELOG.md"
       },
-      "magento": { "min": "2.4.5", "maxTested": "2.4.6-p15" },
-      "php": { "min": "8.1", "maxTested": "8.3" },
-      "keywords": ["magento2", "smcstylus", "eav attribute", "product type"]
+      "magento": {
+        "min": "2.4.5",
+        "maxTested": "2.4.6-p15"
+      },
+      "php": {
+        "min": "8.1",
+        "maxTested": "8.3"
+      },
+      "keywords": [
+        "magento2",
+        "smcstylus",
+        "eav attribute",
+        "product type"
+      ]
     }
   }
 }

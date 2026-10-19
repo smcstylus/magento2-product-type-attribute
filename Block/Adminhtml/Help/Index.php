@@ -1,10 +1,11 @@
 <?php
 /**
- * Copyright © 2026 SMCstylus. See LICENSE for license details.
+ * SMCstylus_ProductTypeAttribute
  *
- * @package SMCstylus_ProductTypeAttribute
- * @version 1.1.0
- * @license MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-type-attribute
  */
 
 declare(strict_types=1);
