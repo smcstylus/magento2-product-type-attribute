@@ -3,6 +3,12 @@
 All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.4] - 2026-10-19
+
+### Changed
+
+- The documentation and support links in `composer.json`, the README and the module catalogue point at the GitHub repository: its README and its issues.
+
 ## [1.1.3] - 2026-10-19
 
 ### Changed

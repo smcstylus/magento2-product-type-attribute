@@ -14,7 +14,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f)](LICENSE)
 [![Languages](https://img.shields.io/badge/i18n-en%20·%20ro%20·%20fr%20·%20de%20·%20it-0a7bbb)](#requirements)
 
-[What it does](#what-it-does) · [Changing the options](#changing-the-code-options-or-default) · [Install](#install) · [Documentation](https://smcstylus.com/docs/magento/modules/product-type-attribute)
+[What it does](#what-it-does) · [Changing the options](#changing-the-code-options-or-default) · [Install](#install) · [Documentation](https://github.com/smcstylus/magento2-product-type-attribute#readme)
 
 <br>
 
@@ -97,7 +97,7 @@ English, Romanian, French, German and Italian.
 ## Links
 
 - [Repository](https://github.com/smcstylus/magento2-product-type-attribute)
-- [Documentation](https://smcstylus.com/docs/magento/modules/product-type-attribute)
+- [Documentation](https://github.com/smcstylus/magento2-product-type-attribute#readme)
 - [Changelog](https://github.com/smcstylus/magento2-product-type-attribute/blob/main/CHANGELOG.md)
 
 ## License
