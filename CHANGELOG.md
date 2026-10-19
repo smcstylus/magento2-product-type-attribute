@@ -3,6 +3,12 @@
 All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.5] - 2026-10-19
+
+### Changed
+
+- PHP support is stated as 8.1 – 8.2, the versions Magento 2.4.6 supports; it said 8.3, which needs Magento 2.4.7 or later.
+
 ## [1.1.4] - 2026-10-19
 
 ### Changed
