@@ -13,6 +13,10 @@
  * Safe to run on a store that already has the attribute: missing
  * options are added, existing values are left as they are.
  *
+ * Uninstall removes the attribute only when this patch created it: the
+ * created attribute's id is kept in core_config_data, so a store's own
+ * `product_type` (one that existed before) is never deleted.
+ *
  * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
  * @copyright Copyright (c) 2026 Mihai Calin Simion
  * @license   MIT, see the LICENSE file
@@ -42,6 +46,7 @@ class AddProductTypeAttribute implements DataPatchInterface, PatchRevertableInte
     public const ATTRIBUTE_CODE = 'product_type';
     public const DEFAULT_OPTION = 'Flat';
     public const OPTIONS = ['Flat', 'Corner', 'Sample', 'Grout', 'Glue', 'Protection', 'Toolkit'];
+    public const CREATED_FLAG_PATH = 'smcstylus_producttypeattribute/setup/created_attribute_id';
 
     private ModuleDataSetupInterface $moduleDataSetup;
     private EavSetupFactory $eavSetupFactory;
@@ -115,7 +120,14 @@ class AddProductTypeAttribute implements DataPatchInterface, PatchRevertableInte
                 'option' => ['values' => self::OPTIONS],
             ]);
 
-            return (int)$eav->getAttributeId(Product::ENTITY, self::ATTRIBUTE_CODE);
+            $attributeId = (int)$eav->getAttributeId(Product::ENTITY, self::ATTRIBUTE_CODE);
+            $this->moduleDataSetup->getConnection()->insertOnDuplicate(
+                $this->moduleDataSetup->getTable('core_config_data'),
+                ['scope' => 'default', 'scope_id' => 0, 'path' => self::CREATED_FLAG_PATH, 'value' => (string)$attributeId],
+                ['value']
+            );
+
+            return $attributeId;
         }
 
         $existing = array_map(
@@ -217,15 +229,32 @@ class AddProductTypeAttribute implements DataPatchInterface, PatchRevertableInte
     }
 
     /**
-     * Uninstall: removes the attribute and every product value it holds.
+     * Uninstall: removes the attribute and every product value it holds,
+     * but only the attribute this patch created. A `product_type` the store
+     * already had (or one recreated since, with another id) is kept.
      */
     public function revert()
     {
-        $this->moduleDataSetup->getConnection()->startSetup();
+        $connection = $this->moduleDataSetup->getConnection();
+        $connection->startSetup();
+        $configTable = $this->moduleDataSetup->getTable('core_config_data');
+        $createdId = (int)$connection->fetchOne(
+            $connection->select()->from($configTable, 'value')
+                ->where('path = ?', self::CREATED_FLAG_PATH)
+                ->where('scope = ?', 'default')
+                ->where('scope_id = ?', 0)
+        );
         $eav = $this->eavSetupFactory->create(['setup' => $this->moduleDataSetup]);
-        if ($eav->getAttributeId(Product::ENTITY, self::ATTRIBUTE_CODE)) {
+        $currentId = (int)$eav->getAttributeId(Product::ENTITY, self::ATTRIBUTE_CODE);
+
+        if ($createdId > 0 && $createdId === $currentId) {
             $eav->removeAttribute(Product::ENTITY, self::ATTRIBUTE_CODE);
+        } elseif ($currentId > 0) {
+            $this->logger->warning('Attribute kept on uninstall: this module did not create it.', [
+                'attribute_id' => $currentId,
+            ]);
         }
-        $this->moduleDataSetup->getConnection()->endSetup();
+        $connection->delete($configTable, ['path = ?' => self::CREATED_FLAG_PATH]);
+        $connection->endSetup();
     }
 }

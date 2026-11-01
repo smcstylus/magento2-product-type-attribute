@@ -83,7 +83,7 @@ class Index extends AbstractHelp
                 'id' => 'uninstall',
                 'title' => (string)__('Removing the module'),
                 'blocks' => [
-                    ['type' => 'warn', 'text' => (string)__('Uninstalling a Composer install with `bin/magento module:uninstall` reverts the setup and deletes the attribute together with every product value it holds. Disabling the module keeps both.')],
+                    ['type' => 'warn', 'text' => (string)__('Uninstalling a Composer install with `bin/magento module:uninstall` deletes the attribute and every product value it holds, but only when this module created it: a `product_type` the store already had stays. Disabling the module keeps both.')],
                 ],
             ],
         ];

@@ -25,7 +25,7 @@ Run `bin/magento setup:upgrade`.,Run `bin/magento setup:upgrade`.
 A store that already has the attribute,A store that already has the attribute
 "If `product_type` already exists, it is reused: only the missing options are added (compared without regard to case), and products that already carry a value keep it.","If `product_type` already exists, it is reused: only the missing options are added (compared without regard to case), and products that already carry a value keep it."
 Removing the module,Removing the module
-Uninstalling a Composer install with `bin/magento module:uninstall` reverts the setup and deletes the attribute together with every product value it holds. Disabling the module keeps both.,Uninstalling a Composer install with `bin/magento module:uninstall` reverts the setup and deletes the attribute together with every product value it holds. Disabling the module keeps both.
+"Uninstalling a Composer install with `bin/magento module:uninstall` deletes the attribute and every product value it holds, but only when this module created it: a `product_type` the store already had stays. Disabling the module keeps both.","Uninstalling a Composer install with `bin/magento module:uninstall` deletes the attribute and every product value it holds, but only when this module created it: a `product_type` the store already had stays. Disabling the module keeps both."
 Catalogue data,Catalogue data
 Product Type attribute,Product Type attribute
 "A global, optional dropdown in every attribute set; its code, options and default are set in the setup patch.","A global, optional dropdown in every attribute set; its code, options and default are set in the setup patch."

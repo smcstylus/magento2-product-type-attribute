@@ -3,6 +3,13 @@
 All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.7] - 2026-11-01
+
+### Fixed
+
+- Uninstalling no longer deletes a `product_type` attribute the module did not create. The patch now records the id of the attribute it creates and removes only that one; a store's own `product_type` (or one created before 1.1.7) keeps its options and product values.
+- The admin Help page (all five languages) says so too; it said uninstalling always deletes the attribute.
+
 ## [1.1.6] - 2026-10-19
 
 ### Changed

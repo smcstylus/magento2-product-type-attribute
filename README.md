@@ -75,7 +75,9 @@ For other options, list your labels in `OPTIONS`, put the one existing products 
 ## Removing it
 
 Disabling the module keeps the attribute and its values. Uninstalling a Composer install with
-`bin/magento module:uninstall` removes the attribute and all its product values.
+`bin/magento module:uninstall` removes the attribute and all its product values, but only when this
+module created it. A `product_type` the store already had before the install is kept, with its options and
+values. Installs made before 1.1.7 did not record that, so their attribute is kept too.
 
 ## Requirements
 
