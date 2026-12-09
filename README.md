@@ -88,10 +88,23 @@ values. Installs made before 1.1.7 did not record that, so their attribute is ke
 ## Install
 
 ```bash
+composer require smcstylus/module-product-type-attribute
 bin/magento module:enable SMCstylus_ProductTypeAttribute
 bin/magento setup:upgrade
 bin/magento cache:flush
 ```
+
+Composer also installs SMCstylus Main Core, which the module needs.
+
+<details>
+<summary>Without Composer</summary>
+
+Copy the module to `app/code/SMCstylus/ProductTypeAttribute` and [Main Core](https://github.com/smcstylus/magento2-main-core) to `app/code/SMCstylus/MainCore`, then run
+the `bin/magento` commands above, enabling `SMCstylus_MainCore` together with the module.
+
+</details>
+
+**Update:** `composer update smcstylus/module-product-type-attribute`, then `setup:upgrade` and `cache:flush`.
 
 In the admin: **SMCstylus Tools → Product Type Attribute** — Help and About. Admin texts in
 English, Romanian, French, German and Italian.
@@ -101,6 +114,7 @@ English, Romanian, French, German and Italian.
 - Repository: <https://github.com/smcstylus/magento2-product-type-attribute>
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Issues: <https://github.com/smcstylus/magento2-product-type-attribute/issues>
+- Packagist: <https://packagist.org/packages/smcstylus/module-product-type-attribute>
 
 ## License
 
