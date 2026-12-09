@@ -17,8 +17,8 @@
  * created attribute's id is kept in core_config_data, so a store's own
  * `product_type` (one that existed before) is never deleted.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-product-type-attribute
  */

@@ -2,7 +2,7 @@
   "name": "smcstylus/module-product-type-attribute",
   "description": "SMCstylus Product Type Attribute (Magento 2) – Adds a global, optional dropdown attribute to every product attribute set and gives existing products its default option. Its code, product_type, is a column name Magento's own product import reserves, so the native import cannot update it: it is the test case for SMCstylus Native CSV Update Fix. The code, the options and the default are constants in Setup/Patch/Data/AddProductTypeAttribute.php, to change before the first setup:upgrade.",
   "type": "magento2-module",
-  "version": "1.1.7",
+  "version": "1.1.8",
   "license": "MIT",
   "require": {
     "php": ">=8.1",
@@ -23,15 +23,10 @@
   },
   "authors": [
     {
-      "name": "Mihai Calin Simion",
-      "email": "simion.mihai.calin@gmail.com",
-      "homepage": "https://smcstylus.com",
-      "role": "Lead Developer"
-    },
-    {
-      "name": "SMCstylus Dev Team",
-      "homepage": "https://www.smcstylus.com/",
-      "role": "Maintainer"
+      "name": "Mihai-Călin SIMION",
+      "email": "smcstylus@gmail.com",
+      "homepage": "https://www.smcstylus.com",
+      "role": "Developer"
     }
   ],
   "support": {
@@ -49,7 +44,7 @@
       ]
     ],
     "smcstylus": {
-      "release_date": "2026-11-01",
+      "release_date": "2026-12-09",
       "urls": {
         "repository": "https://github.com/smcstylus/magento2-product-type-attribute",
         "docs": "https://github.com/smcstylus/magento2-product-type-attribute#readme",

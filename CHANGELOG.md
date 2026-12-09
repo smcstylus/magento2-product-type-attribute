@@ -3,6 +3,12 @@
 All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.8] - 2026-12-09
+
+### Changed
+
+- Author identity and contact details (name Mihai-Călin SIMION, smcstylus@gmail.com, www.smcstylus.com); single author.
+
 ## [1.1.7] - 2026-11-01
 
 ### Fixed
